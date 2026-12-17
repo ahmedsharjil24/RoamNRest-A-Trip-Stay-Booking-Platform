@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Help | Roam-N-Rest</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="img/favicon.ico" >
+  <link rel="icon" href="img/favicon.ico">
 </head>
 <body data-page="help">
 <header class="site-header">
@@ -16,30 +16,153 @@
       <a href="hotels.html">Hotels</a>
       <a href="dashboard.html">Dashboard</a>
       <a href="profile.html">Profile</a>
-      <a href="help.html">Help</a>
+      <a href="help.html" class="current">Help</a>
       <a href="provider.html" id="nav-provider">Become a provider</a>
       <a href="login.html" id="nav-login">Log in</a>
       <a href="register.html" class="btn-nav">Create account</a>
     </div>
   </nav>
 </header>
-  <main class="page">
-    <p class="eyebrow">Support</p>
-    <h1>How can we help?</h1>
-    <p class="lead">Quick answers to common questions.</p>
 
-    <div class="faq">
-      <details class="card"><summary>How do I book a ticket?</summary><p>Open Transport, pick bus, train or air, then press Book on the trip you want.</p></details>
-      <details class="card"><summary>How do I reserve a hotel?</summary><p>Open Hotels, search by city and press Reserve on a hotel.</p></details>
-      <details class="card"><summary>Why do I need my NID to register?</summary><p>We use it to verify passenger identity for tickets.</p></details>
-      <details class="card"><summary>How do I become a provider?</summary><p>Use Become a provider, fill in the form, and wait for admin approval.</p></details>
-    </div>
+<main class="page" style="padding-top:140px">
+  <p class="eyebrow" style="text-align:center">Support</p>
+  <h1>Help and support</h1>
+  <p class="lead">Find quick answers below, or send us a support ticket.</p>
 
-    <section class="card contact">
-      <h2 class="form-title">Still need help?</h2>
-      <p>Email <a href="mailto:support@example.com">roamnrestservice24@gmail.com</a></p>
-    </section>
-  </main>
-  <script src="app.js"></script>
+  <section class="faq" style="margin:0 auto 24px">
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>How do I book a transport ticket?</summary>
+      <p>Log in, open Transport, choose your route and date, pick your seats
+         from the seat map, and confirm. You will get a booking code.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>How many seats can I book at once?</summary>
+      <p>You can book up to 4 seats in one booking.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>How do I book a hotel room?</summary>
+      <p>Open Hotels, choose the city and your check-in and check-out dates,
+         then select a room type and confirm.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>Can I cancel a booking?</summary>
+      <p>Yes, before the departure or check-in time. Open your dashboard,
+         find the booking, and choose Cancel.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>How do refunds work?</summary>
+      <p>If you cancel a paid booking, it becomes "refund due". The admin
+         records the refund, and you get a notification.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>Why can I not log in as a provider?</summary>
+      <p>Provider accounts stay pending until an admin approves them.
+         You can log in after approval.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>Why is my NID partly hidden on my profile?</summary>
+      <p>For your safety, only the last 4 digits are shown, so nobody
+         standing beside you can read the full number.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>What happens if the provider cancels my journey?</summary>
+      <p>Your booking is cancelled automatically and the refund becomes due.
+         You will be notified.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>Who can see my support ticket?</summary>
+      <p>Only you, the admin, and the provider of the related booking.
+         Other users cannot see it.</p>
+    </details>
+    <details class="card" style="min-width:0;min-height:0">
+      <summary>I forgot my password. What can I do?</summary>
+      <p>Open a support ticket below with the category "Account problem"
+         and the admin will help you.</p>
+    </details>
+  </section>
+
+  <section class="card contact" style="margin:0 auto;min-width:0;min-height:0">
+    <h2 class="form-title">Open a support ticket</h2>
+    <p class="notice form-msg" id="support-success">
+      Support ticket submitted successfully. We will reply here.
+    </p>
+
+    <form id="support-form" novalidate>
+      <div class="field">
+        <label for="ticket-subject">Subject</label>
+        <input type="text" id="ticket-subject" name="subject"
+               placeholder="e.g. My seat was changed">
+        <p class="err" id="err-ticket-subject"></p>
+      </div>
+
+      <div class="field">
+        <label for="ticket-category">Category</label>
+        <select id="ticket-category" name="category">
+          <option value="">Select category</option>
+          <option value="booking">Booking problem</option>
+          <option value="payment">Payment or refund</option>
+          <option value="account">Account problem</option>
+          <option value="provider">Provider application</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="err" id="err-ticket-category"></p>
+      </div>
+
+      <div class="field">
+        <label for="ticket-booking">Related booking code (optional)</label>
+        <input type="text" id="ticket-booking" name="booking_code"
+               placeholder="e.g. RR-123456">
+      </div>
+
+      <div class="field">
+        <label for="ticket-message">Message</label>
+        <textarea id="ticket-message" name="message" rows="5"
+          placeholder="Describe your problem..."
+          style="width:100%;padding:14px 18px;font:inherit;font-size:16px;
+                 border:1px solid #dfe5e1;border-radius:10px;resize:vertical"></textarea>
+        <p class="hint">At least 20 characters, so we can understand the problem.</p>
+        <p class="err" id="err-ticket-message"></p>
+      </div>
+
+      <button type="submit" class="btn">Submit ticket</button>
+    </form>
+  </section>
+</main>
+
+<script>
+  document.getElementById("support-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let subject = document.getElementById("ticket-subject").value.trim();
+    let category = document.getElementById("ticket-category").value;
+    let message = document.getElementById("ticket-message").value.trim();
+    let ok = true;
+
+    ["err-ticket-subject","err-ticket-category","err-ticket-message"]
+      .forEach(function (id) { document.getElementById(id).textContent = ""; });
+    document.getElementById("support-success").classList.remove("show");
+
+    if (subject.length < 5) {
+      document.getElementById("err-ticket-subject").textContent =
+        "Please write a short subject (at least 5 characters).";
+      ok = false;
+    }
+    if (category === "") {
+      document.getElementById("err-ticket-category").textContent =
+        "Please select a category.";
+      ok = false;
+    }
+    if (message.length < 20) {
+      document.getElementById("err-ticket-message").textContent =
+        "Please describe your problem in at least 20 characters.";
+      ok = false;
+    }
+
+    if (ok) {
+      document.getElementById("support-success").classList.add("show");
+      event.target.reset();
+    }
+  });
+</script>
 </body>
 </html>

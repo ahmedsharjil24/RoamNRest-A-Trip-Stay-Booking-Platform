@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile | Roam-N-Rest</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="img/favicon.ico" >
+  <link rel="icon" href="img/favicon.ico">
 </head>
 <body data-page="profile">
 <header class="site-header">
@@ -15,7 +15,7 @@
       <a href="transport.html">Transport</a>
       <a href="hotels.html">Hotels</a>
       <a href="dashboard.html">Dashboard</a>
-      <a href="profile.html">Profile</a>
+      <a href="profile.html" class="current">Profile</a>
       <a href="help.html">Help</a>
       <a href="provider.html" id="nav-provider">Become a provider</a>
       <a href="login.html" id="nav-login">Log in</a>
@@ -23,23 +23,150 @@
     </div>
   </nav>
 </header>
-  <main class="page">
-    <p class="eyebrow">Account</p>
-    <h1>Your profile</h1>
-    <p class="lead">Your details from registration.</p>
 
-    <section class="card profile-card" id="profile-card">
-      <dl class="details">
-        <div><dt>Full name</dt><dd id="p-name">-</dd></div>
-        <div><dt>Email</dt><dd id="p-email">-</dd></div>
-        <div><dt>Phone</dt><dd id="p-phone">-</dd></div>
-        <div><dt>Gender</dt><dd id="p-gender">-</dd></div>
-        <div><dt>Date of birth</dt><dd id="p-dob">-</dd></div>
-        <div><dt>NID</dt><dd id="p-nid">-</dd></div>
-      </dl>
-      <p class="notice error" id="profile-msg" style="display:none">You are not logged in. <a href="login.html">Log in</a> to see your profile.</p>
-    </section>
-  </main>
-  <script src="app.js"></script>
+<main class="page" style="padding-top:140px">
+  <p class="eyebrow" style="text-align:center">Account</p>
+  <h1>Your profile</h1>
+  <p class="lead">Your details from registration. You can update your name,
+     phone number and password below.</p>
+
+  <section class="card profile-card" style="margin:0 auto 24px;min-width:0;min-height:0">
+    <h2 class="form-title">Account details</h2>
+    <dl class="details">
+      <div><dt>Full name</dt><dd id="p-name">-</dd></div>
+      <div><dt>Email</dt><dd id="p-email">-</dd></div>
+      <div><dt>Phone</dt><dd id="p-phone">-</dd></div>
+      <div><dt>Gender</dt><dd id="p-gender">-</dd></div>
+      <div><dt>Date of birth</dt><dd id="p-dob">-</dd></div>
+      <div><dt>NID</dt><dd id="p-nid">*******1234</dd></div>
+      <div><dt>Account type</dt><dd id="p-role">Traveller</dd></div>
+      <div><dt>Member since</dt><dd id="p-since">-</dd></div>
+      <div><dt>Total bookings</dt><dd id="p-bookings">0</dd></div>
+    </dl>
+    <p class="hint" style="margin-top:16px;color:#5f6f6a;font-size:14px">
+      For your safety, only the last 4 digits of your NID are shown.
+      Email and NID cannot be changed.
+    </p>
+    <p class="notice" id="profile-msg" style="display:none">
+      You are not logged in. <a href="login.html">Log in</a> to see your profile.
+    </p>
+  </section>
+
+  <section class="card profile-card" style="margin:0 auto 24px;min-width:0;min-height:0">
+    <h2 class="form-title">Edit profile</h2>
+    <p class="notice form-msg" id="edit-success">Profile updated successfully.</p>
+    <form id="edit-profile-form" novalidate>
+      <div class="field">
+        <label for="edit-name">Full name</label>
+        <input type="text" id="edit-name" name="full_name" autocomplete="name">
+        <p class="err" id="err-edit-name"></p>
+      </div>
+      <div class="field">
+        <label for="edit-phone">Phone number</label>
+        <input type="tel" id="edit-phone" name="phone" autocomplete="tel"
+               placeholder="01XXXXXXXXX">
+        <p class="err" id="err-edit-phone"></p>
+      </div>
+      <button type="submit" class="btn">Save changes</button>
+    </form>
+  </section>
+
+  <section class="card profile-card" style="margin:0 auto;min-width:0;min-height:0">
+    <h2 class="form-title">Change password</h2>
+    <p class="notice form-msg" id="password-success">
+      Password changed successfully. Please log in again.
+    </p>
+    <form id="change-password-form" novalidate>
+      <div class="field">
+        <label for="current-password">Current password</label>
+        <input type="password" id="current-password" name="current_password"
+               autocomplete="current-password">
+        <p class="err" id="err-current-password"></p>
+      </div>
+      <div class="field">
+        <label for="new-password">New password</label>
+        <input type="password" id="new-password" name="new_password"
+               autocomplete="new-password">
+        <p class="hint">At least 8 characters.</p>
+        <p class="err" id="err-new-password"></p>
+      </div>
+      <div class="field">
+        <label for="confirm-password">Confirm new password</label>
+        <input type="password" id="confirm-password" name="confirm_password"
+               autocomplete="new-password">
+        <p class="err" id="err-confirm-password"></p>
+      </div>
+      <button type="submit" class="btn">Change password</button>
+    </form>
+  </section>
+</main>
+
+<script>
+  // Edit profile validation (browser check; server repeats it later)
+  document.getElementById("edit-profile-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    let name = document.getElementById("edit-name").value.trim();
+    let phone = document.getElementById("edit-phone").value.trim();
+    let ok = true;
+
+    document.getElementById("err-edit-name").textContent = "";
+    document.getElementById("err-edit-phone").textContent = "";
+    document.getElementById("edit-success").classList.remove("show");
+
+    if (name.length < 3) {
+      document.getElementById("err-edit-name").textContent =
+        "Please enter your full name (at least 3 characters).";
+      ok = false;
+    }
+    if (!/^01[0-9]{9}$/.test(phone)) {
+      document.getElementById("err-edit-phone").textContent =
+        "Phone number must be 11 digits and start with 01.";
+      ok = false;
+    }
+    if (ok) {
+      document.getElementById("p-name").textContent = name;
+      document.getElementById("p-phone").textContent = phone;
+      document.getElementById("edit-success").classList.add("show");
+    }
+  });
+
+  // Change password validation
+  document.getElementById("change-password-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    let current = document.getElementById("current-password").value;
+    let next = document.getElementById("new-password").value;
+    let confirm = document.getElementById("confirm-password").value;
+    let ok = true;
+
+    document.getElementById("err-current-password").textContent = "";
+    document.getElementById("err-new-password").textContent = "";
+    document.getElementById("err-confirm-password").textContent = "";
+    document.getElementById("password-success").classList.remove("show");
+
+    if (current === "") {
+      document.getElementById("err-current-password").textContent =
+        "Please enter your current password.";
+      ok = false;
+    }
+    if (next.length < 8) {
+      document.getElementById("err-new-password").textContent =
+        "New password must be at least 8 characters.";
+      ok = false;
+    } else if (next === current) {
+      document.getElementById("err-new-password").textContent =
+        "New password must be different from the current password.";
+      ok = false;
+    }
+    if (confirm !== next) {
+      document.getElementById("err-confirm-password").textContent =
+        "Passwords do not match.";
+      ok = false;
+    }
+    if (ok) {
+      document.getElementById("password-success").classList.add("show");
+      event.target.reset();
+    }
+  });
+</script>
 </body>
 </html>
