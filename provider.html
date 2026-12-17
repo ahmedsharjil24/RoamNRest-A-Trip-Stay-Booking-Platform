@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Become a service provider | Roam-N-Rest</title>
+  <title>Become a provider | Roam-N-Rest</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="img/favicon.ico" >
+  <link rel="icon" href="img/favicon.ico">
 </head>
 <body data-page="provider">
 <header class="site-header">
@@ -17,51 +17,121 @@
       <a href="dashboard.html">Dashboard</a>
       <a href="profile.html">Profile</a>
       <a href="help.html">Help</a>
-      <a href="provider.html" id="nav-provider">Become a provider</a>
+      <a href="provider.html" class="current" id="nav-provider">Become a provider</a>
       <a href="login.html" id="nav-login">Log in</a>
       <a href="register.html" class="btn-nav">Create account</a>
     </div>
   </nav>
 </header>
-  <main class="page">
-    <h1>Become a service provider</h1>
-    <p class="lead">Register your transport or hotel business.</p>
 
-    <section class="card provider-card" style="margin-top:40px">
-      <div class="notice error form-msg" id="form-msg" role="alert"></div>
-      <form id="provider-form" novalidate>
-        <div class="field">
-          <label for="businessName">Business / contact name</label>
-          <input type="text" id="businessName" name="businessName">
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="email">Email address</label>
-          <input type="email" id="email" name="email" autocomplete="email">
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="phone">Phone number</label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel">
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" autocomplete="new-password">
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="serviceType">Service type</label>
-          <select id="serviceType" name="serviceType">
-            <option>Transport</option>
-            <option>Hotel</option>
-          </select>
-        </div>
-        <div class="notice">Demo registration is stored locally and requires admin approval.</div>
-        <button type="submit" class="btn">Submit provider application</button>
-      </form>
-    </section>
-  </main>
-  <script src="app.js"></script>
+<main class="page" style="padding-top:140px">
+  <p class="eyebrow" style="text-align:center">For businesses</p>
+  <h1>Become a provider</h1>
+  <p class="lead">Offer your transport or hotel service on Roam-N-Rest.
+     Your application will be reviewed by an admin. You can log in after approval.</p>
+
+  <section class="card provider-card" style="max-width:760px;margin:0 auto;min-width:0;min-height:0">
+    <h2 class="form-title">Provider application</h2>
+    <p class="notice form-msg" id="provider-success">
+      Application submitted successfully. Your account is pending admin approval.
+      You can log in after an admin approves it.
+    </p>
+
+    <form id="provider-form" novalidate>
+      <div class="field">
+        <label for="business-name">Business / contact name</label>
+        <input type="text" id="business-name" name="business_name"
+               autocomplete="organization" placeholder="e.g. Green Line Paribahan">
+        <p class="err" id="err-business-name"></p>
+      </div>
+
+      <div class="field">
+        <label for="provider-email">Email address</label>
+        <input type="email" id="provider-email" name="email"
+               autocomplete="email" placeholder="e.g. office@example.com">
+        <p class="err" id="err-provider-email"></p>
+      </div>
+
+      <div class="field">
+        <label for="provider-phone">Phone number</label>
+        <input type="tel" id="provider-phone" name="phone"
+               autocomplete="tel" placeholder="01XXXXXXXXX">
+        <p class="err" id="err-provider-phone"></p>
+      </div>
+
+      <div class="field">
+        <label for="provider-password">Password</label>
+        <input type="password" id="provider-password" name="password"
+               autocomplete="new-password">
+        <p class="hint">At least 8 characters.</p>
+        <p class="err" id="err-provider-password"></p>
+      </div>
+
+      <div class="field">
+        <label for="service-type">Service type</label>
+        <select id="service-type" name="service_type">
+          <option value="">Select service type</option>
+          <option value="transport">Transport</option>
+          <option value="hotel">Hotel</option>
+          <option value="both">Both</option>
+        </select>
+        <p class="err" id="err-service-type"></p>
+      </div>
+
+      <button type="submit" class="btn block">Submit provider application</button>
+      <p class="switch">Already approved? <a href="login.html">Log in</a></p>
+    </form>
+  </section>
+</main>
+
+<script>
+  document.getElementById("provider-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let business = document.getElementById("business-name").value.trim();
+    let email = document.getElementById("provider-email").value.trim();
+    let phone = document.getElementById("provider-phone").value.trim();
+    let password = document.getElementById("provider-password").value;
+    let service = document.getElementById("service-type").value;
+    let ok = true;
+
+    ["err-business-name","err-provider-email","err-provider-phone",
+     "err-provider-password","err-service-type"].forEach(function (id) {
+      document.getElementById(id).textContent = "";
+    });
+    document.getElementById("provider-success").classList.remove("show");
+
+    if (business.length < 3) {
+      document.getElementById("err-business-name").textContent =
+        "Please enter the business or contact name (at least 3 characters).";
+      ok = false;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      document.getElementById("err-provider-email").textContent =
+        "Please enter a valid email address.";
+      ok = false;
+    }
+    if (!/^01[0-9]{9}$/.test(phone)) {
+      document.getElementById("err-provider-phone").textContent =
+        "Phone number must be 11 digits and start with 01.";
+      ok = false;
+    }
+    if (password.length < 8) {
+      document.getElementById("err-provider-password").textContent =
+        "Password must be at least 8 characters.";
+      ok = false;
+    }
+    if (service === "") {
+      document.getElementById("err-service-type").textContent =
+        "Please select a service type.";
+      ok = false;
+    }
+
+    if (ok) {
+      document.getElementById("provider-success").classList.add("show");
+      event.target.reset();
+    }
+  });
+</script>
 </body>
 </html>

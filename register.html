@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create account | Roam-N-Rest</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="img/favicon.ico" >
+  <link rel="icon" href="img/favicon.ico">
 </head>
 <body data-page="register">
 <header class="site-header">
@@ -23,76 +23,173 @@
     </div>
   </nav>
 </header>
-  <main class="pager">
-    <p class="eyebrow">Travel, simplified</p>
-    <h1 class ="cya">Create  account</h1>
-    <p class="lead">Join and plan your next journey.</p>
 
-    <div class="auth-grid">
-      <div class="hero-card">
-        <span class="tag">Bus / Train / Air</span>
-        <h2>Less planning.<br>More travelling.</h2>
-        <span class="tag">Bangladesh, connected.</span>
+<main class="page" style="padding-top:140px">
+  <p class="eyebrow" style="text-align:center">Traveller account</p>
+  <h1>Create your account</h1>
+  <p class="lead">Book transport tickets and hotel rooms from one place.</p>
+
+  <section class="card" style="max-width:760px;margin:0 auto;min-width:0;min-height:0">
+    <h2 class="form-title">Registration</h2>
+    <p class="notice form-msg" id="register-success">
+      Account created successfully. Please <a href="login.html">log in</a>.
+    </p>
+
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" name="full_name" autocomplete="name"
+               placeholder="e.g. Raiyan Ahmed">
+        <p class="err" id="err-full-name"></p>
       </div>
 
-      <section class="card">
-        <h2 class="form-title">Create your account</h2>
-        <div class="notice error form-msg" id="form-msg" role="alert"></div>
-        <form id="register-form" novalidate>
-          <div class="field">
-            <label for="fullName">Full name</label>
-            <input type="text" id="fullName" name="fullName" autocomplete="name">
-            <div class="err"></div>
-          </div>
-          <div class="field">
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email" autocomplete="email">
-            <div class="err"></div>
-          </div>
-          <div class="field">
-            <label for="phone">Phone number</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="01XXXXXXXXX">
-            <div class="err"></div>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="gender">Gender</label>
-              <select id="gender" name="gender">
-                <option value="">Select</option>
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
-              </select>
-              <div class="err"></div>
-            </div>
-            <div class="field">
-              <label for="dob">Date of birth</label>
-              <input type="date" id="dob" name="dob" autocomplete="bday">
-              <div class="err"></div>
-            </div>
-          </div>
-          <div class="field">
-            <label for="nid">NID number</label>
-            <input type="text" id="nid" name="nid" inputmode="numeric" maxlength="17">
-            <div class="hint">10, 13 or 17 digits.</div>
-            <div class="err"></div>
-          </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="new-password">
-            <div class="err"></div>
-          </div>
-          <div class="field">
-            <label for="confirm">Confirm password</label>
-            <input type="password" id="confirm" name="confirm" autocomplete="new-password">
-            <div class="err"></div>
-          </div>
-          <button type="submit" class="btn block">Create account &rarr;</button>
-        </form>
-        <p class="switch">Already registered? <a href="login.html">Log in</a></p>
-      </section>
-    </div>
-  </main>
-  <script src="app.js"></script>
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <input type="email" id="reg-email" name="email" autocomplete="email"
+               placeholder="e.g. raiyan@example.com">
+        <p class="err" id="err-reg-email"></p>
+      </div>
+
+      <div class="field">
+        <label for="reg-phone">Phone number</label>
+        <input type="tel" id="reg-phone" name="phone" autocomplete="tel"
+               placeholder="01XXXXXXXXX">
+        <p class="err" id="err-reg-phone"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option value="">Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="err" id="err-gender"></p>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" name="date_of_birth">
+          <p class="err" id="err-dob"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nid">NID number</label>
+        <input type="text" id="nid" name="nid" inputmode="numeric"
+               placeholder="10, 13 or 17 digits">
+        <p class="hint">Only the last 4 digits will ever be shown on your profile.</p>
+        <p class="err" id="err-nid"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password"
+                 autocomplete="new-password">
+          <p class="hint">At least 8 characters.</p>
+          <p class="err" id="err-reg-password"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm-password">Confirm password</label>
+          <input type="password" id="confirm-password" name="confirm_password"
+                 autocomplete="new-password">
+          <p class="err" id="err-confirm-password"></p>
+        </div>
+      </div>
+
+      <button type="submit" class="btn block">Create account</button>
+      <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+    </form>
+  </section>
+</main>
+
+<script>
+  document.getElementById("register-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let name = document.getElementById("full-name").value.trim();
+    let email = document.getElementById("reg-email").value.trim();
+    let phone = document.getElementById("reg-phone").value.trim();
+    let gender = document.getElementById("gender").value;
+    let dobValue = document.getElementById("dob").value;
+    let nid = document.getElementById("nid").value.trim();
+    let password = document.getElementById("reg-password").value;
+    let confirm = document.getElementById("confirm-password").value;
+    let ok = true;
+
+    ["err-full-name","err-reg-email","err-reg-phone","err-gender","err-dob",
+     "err-nid","err-reg-password","err-confirm-password"].forEach(function (id) {
+      document.getElementById(id).textContent = "";
+    });
+    document.getElementById("register-success").classList.remove("show");
+
+    if (name.length < 3 || /[0-9]/.test(name)) {
+      document.getElementById("err-full-name").textContent =
+        "Please enter your full name using letters only.";
+      ok = false;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      document.getElementById("err-reg-email").textContent =
+        "Please enter a valid email address.";
+      ok = false;
+    }
+    if (!/^01[0-9]{9}$/.test(phone)) {
+      document.getElementById("err-reg-phone").textContent =
+        "Phone number must be 11 digits and start with 01.";
+      ok = false;
+    }
+    if (gender === "") {
+      document.getElementById("err-gender").textContent =
+        "Please select your gender.";
+      ok = false;
+    }
+    if (dobValue === "") {
+      document.getElementById("err-dob").textContent =
+        "Please enter your date of birth.";
+      ok = false;
+    } else {
+      let dob = new Date(dobValue);
+      let today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      let monthDiff = today.getMonth() - dob.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+      if (dob > today) {
+        document.getElementById("err-dob").textContent =
+          "Date of birth cannot be in the future.";
+        ok = false;
+      } else if (age < 18) {
+        document.getElementById("err-dob").textContent =
+          "You must be at least 18 years old to create an account.";
+        ok = false;
+      }
+    }
+    if (!/^([0-9]{10}|[0-9]{13}|[0-9]{17})$/.test(nid)) {
+      document.getElementById("err-nid").textContent =
+        "NID number must be 10, 13 or 17 digits.";
+      ok = false;
+    }
+    if (password.length < 8) {
+      document.getElementById("err-reg-password").textContent =
+        "Password must be at least 8 characters.";
+      ok = false;
+    }
+    if (confirm !== password) {
+      document.getElementById("err-confirm-password").textContent =
+        "Passwords do not match.";
+      ok = false;
+    }
+
+    if (ok) {
+      document.getElementById("register-success").classList.add("show");
+      event.target.reset();
+    }
+  });
+</script>
 </body>
 </html>
